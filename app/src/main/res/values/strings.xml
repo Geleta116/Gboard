@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GBOARD</string>
+    <string name="ime_name">GBOARD</string>
+    <string name="subtype_en_us">English (US)</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">GBOARD</string>
+    <string name="section_setup">Setup</string>
+    <string name="status_not_enabled">Step 1: turn on GBOARD in your phone\'s keyboard settings.</string>
+    <string name="status_enabled_not_selected">Step 2: switch to GBOARD as your current keyboard.</string>
+    <string name="status_ready">GBOARD is on and selected. You\'re all set.</string>
+    <string name="action_enable">Turn on keyboard</string>
+    <string name="action_switch">Switch keyboard</string>
+    <string name="section_preview">Preview</string>
+    <string name="try_it_label">Try it here</string>
+    <string name="section_look">Look</string>
+    <string name="label_theme">Theme</string>
+    <string name="label_font">Font</string>
+    <string name="label_bold">Bold key labels</string>
+    <string name="label_text_size">Text size</string>
+    <string name="section_size">Key size</string>
+    <string name="label_key_height">Key height</string>
+    <string name="label_key_gap">Space between keys</string>
+    <string name="section_timing">Typing</string>
+    <string name="label_key_delay">Delay before next key press</string>
+    <string name="help_key_delay">Minimum time after a key press before the next press is accepted. Taps that come sooner are ignored, which helps prevent accidental double taps. Space and delete are never delayed.</string>
+    <string name="value_off">Off</string>
+    <string name="value_ms">%1$d ms</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_sp">%1$d sp</string>
+    <string name="action_reset">Reset to defaults</string>
+    <string name="reset_confirm_title">Reset keyboard settings?</string>
+    <string name="reset_confirm_message">Look, key size, typing and feature settings go back to their defaults. Your languages and GIPHY key are kept.</string>
+    <string name="reset_confirm_ok">Reset</string>
+    <string name="reset_done">Settings reset to defaults</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Themes -->
+    <string name="theme_auto">Auto (follow system)</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_amoled">AMOLED black</string>
+    <string name="theme_ocean">Ocean</string>
+    <string name="theme_forest">Forest</string>
+    <string name="theme_sunset">Sunset</string>
+    <string name="theme_lavender">Lavender</string>
+
+    <!-- Fonts -->
+    <string name="font_system">System default</string>
+    <string name="font_medium">Sans medium</string>
+    <string name="font_light">Sans light</string>
+    <string name="font_condensed">Condensed</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_mono">Monospace</string>
+    <string name="font_casual">Casual</string>
+    <string name="font_cursive">Cursive</string>
+
+    <!-- Key labels and spoken descriptions -->
+    <string name="key_space">space</string>
+    <string name="key_space_english">English</string>
+    <string name="key_space_amharic">አማርኛ</string>
+    <string name="desc_switch_language">Switch language</string>
+    <string name="key_symbols">\?123</string>
+    <string name="key_more_symbols">=\\&lt;</string>
+    <string name="key_letters">ABC</string>
+    <string name="desc_space">Space</string>
+    <string name="desc_delete">Delete</string>
+    <string name="desc_symbols">Symbols</string>
+    <string name="desc_more_symbols">More symbols</string>
+    <string name="desc_letters">Letters</string>
+    <string name="desc_shift_off">Shift</string>
+    <string name="desc_shift_once">Shift on</string>
+    <string name="desc_shift_locked">Caps lock on</string>
+    <string name="enter_newline">⏎</string>
+    <string name="enter_go">Go</string>
+    <string name="enter_search">Search</string>
+    <string name="enter_send">Send</string>
+    <string name="enter_next">Next</string>
+    <string name="enter_previous">Prev</string>
+    <string name="enter_done">Done</string>
+    <string name="desc_enter">Enter</string>
+
+    <!-- Language settings -->
+    <string name="section_languages">Languages</string>
+    <string name="label_amharic">Amharic (አማርኛ)</string>
+    <string name="help_amharic">Adds a 🌐 key to switch between English and Amharic. Type Amharic by sound: s then a gives ሳ, s e ሰ, s u ሱ, s i ሲ, s i e ሴ, s o ሶ, s u a ሷ. A vowel on its own gives አ ኡ ኢ እ ኦ. Shift shows more letters (ጠ ጨ ጰ ጸ ሐ ኘ …). The bar above the keys shows every form of the last letter; tap one to change it. Long-press a key for its forms too.</string>
+
+    <!-- Features settings -->
+    <string name="section_features">Features</string>
+    <string name="label_number_row">Number row</string>
+    <string name="label_suggestions">Word suggestions</string>
+    <string name="label_double_space">Double-tap space for period</string>
+    <string name="label_vibrate">Vibrate on key press</string>
+    <string name="label_sound">Sound on key press</string>
+    <string name="section_gifs">GIFs and stickers</string>
+    <string name="help_giphy">GIFs and stickers come from GIPHY and need a free GIPHY API key. Searches you make are sent to GIPHY.</string>
+    <string name="label_giphy_key">GIPHY API key</string>
+    <string name="action_save_key">Save key</string>
+    <string name="action_get_key">Get a free key</string>
+    <string name="giphy_key_invalid">That doesn\'t look like a GIPHY key. Keys are 16–64 letters and numbers.</string>
+    <string name="giphy_key_saved">Key saved. GIFs and stickers are on.</string>
+    <string name="giphy_key_removed">Key removed. GIFs and stickers are off.</string>
+    <string name="giphy_key_missing">No key yet. GIFs and stickers are off.</string>
+    <string name="giphy_key_present">A key is saved. GIFs and stickers are on.</string>
+    <string name="no_browser">No app can open web links.</string>
+    <string name="logo_description">GBOARD logo</string>
+
+    <!-- Toolbar -->
+    <string name="tb_emoji">Emoji</string>
+    <string name="tb_gif">GIF</string>
+    <string name="tb_sticker">Stickers</string>
+    <string name="tb_clipboard">Clipboard</string>
+    <string name="tb_edit">Text editing</string>
+    <string name="tb_voice">Voice typing</string>
+    <string name="tb_switch">Switch keyboard</string>
+    <string name="tb_settings">GBOARD settings</string>
+    <string name="voice_unavailable">Turn on a voice typing keyboard (like Google voice typing) first</string>
+    <string name="desc_emoji">Emoji</string>
+    <string name="desc_alternates">Accents and symbols</string>
+
+    <!-- Search -->
+    <string name="search_gifs">Search GIFs</string>
+    <string name="search_stickers">Search stickers</string>
+    <string name="search_cancel">Cancel search</string>
+    <string name="search_clear">Clear search for %1$s</string>
+
+    <!-- Emoji -->
+    <string name="emoji_loading">Loading emoji…</string>
+    <string name="emoji_recent">Recently used</string>
+    <string name="emoji_recent_empty">Emoji you use will show up here.</string>
+
+    <!-- GIFs and stickers -->
+    <string name="powered_by_giphy">Powered by GIPHY</string>
+    <string name="media_empty">Nothing found. Try another search.</string>
+    <string name="media_no_key">Add your free GIPHY API key in GBOARD settings to use GIFs and stickers.</string>
+    <string name="media_invalid_key">GIPHY didn\'t accept your API key. Check it in GBOARD settings.</string>
+    <string name="media_rate_limited">Too many requests to GIPHY. Wait a minute and try again.</string>
+    <string name="media_network_error">Couldn\'t load. Check your internet connection.</string>
+    <string name="media_open_settings">Open settings</string>
+    <string name="media_retry">Try again</string>
+    <string name="media_not_supported">This app doesn\'t accept GIFs or stickers here</string>
+    <string name="media_sending">Sending…</string>
+    <string name="media_send_failed">Couldn\'t send. Check your connection.</string>
+
+    <string-array name="gif_categories">
+        <item>Trending</item>
+        <item>Haha</item>
+        <item>Love</item>
+        <item>Sad</item>
+        <item>Yes</item>
+        <item>No</item>
+        <item>OMG</item>
+        <item>Thank you</item>
+        <item>Hello</item>
+        <item>Bye</item>
+        <item>Party</item>
+        <item>Dance</item>
+        <item>Cute</item>
+        <item>Sorry</item>
+        <item>Wow</item>
+        <item>Tired</item>
+    </string-array>
+    <string-array name="sticker_categories">
+        <item>Trending</item>
+        <item>Hi</item>
+        <item>Love</item>
+        <item>LOL</item>
+        <item>Yes</item>
+        <item>No</item>
+        <item>Thanks</item>
+        <item>Cute</item>
+        <item>Wow</item>
+        <item>Party</item>
+        <item>Sad</item>
+        <item>OK</item>
+    </string-array>
+
+    <!-- Clipboard -->
+    <string name="clipboard_empty">Text you copy while GBOARD is on shows up here. It is kept only until the keyboard restarts.</string>
+    <string name="clipboard_clear">Clear all</string>
+    <string name="clipboard_clear_confirm">Tap again to clear</string>
+
+    <!-- Text editing -->
+    <string name="edit_left">Cursor left</string>
+    <string name="edit_up">Cursor up</string>
+    <string name="edit_down">Cursor down</string>
+    <string name="edit_right">Cursor right</string>
+    <string name="edit_home">Start</string>
+    <string name="edit_end">End</string>
+    <string name="edit_select">Select</string>
+    <string name="edit_selecting">Selecting ✓</string>
+    <string name="edit_select_all">Select all</string>
+    <string name="edit_copy">Copy</string>
+    <string name="edit_cut">Cut</string>
+    <string name="edit_paste">Paste</string>
+    <string name="edit_undo">Undo</string>
+</resources>

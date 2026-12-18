@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="12dp"
+                android:contentDescription="@string/logo_description"
+                android:src="@mipmap/ic_launcher" />
+
+            <TextView
+                style="@style/SettingsTitle"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/settings_title" />
+        </LinearLayout>
+
+        <!-- Setup -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_setup" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/enable_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="@string/action_enable" />
+
+            <Button
+                android:id="@+id/switch_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/action_switch" />
+        </LinearLayout>
+
+        <!-- Preview -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_preview" />
+
+        <FrameLayout
+            android:id="@+id/preview_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:labelFor="@+id/try_it"
+            android:text="@string/try_it_label" />
+
+        <EditText
+            android:id="@+id/try_it"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine|textCapSentences"
+            android:minHeight="48dp" />
+
+        <!-- Look -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_look" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:labelFor="@+id/theme_spinner"
+            android:text="@string/label_theme" />
+
+        <Spinner
+            android:id="@+id/theme_spinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:labelFor="@+id/font_spinner"
+            android:text="@string/label_font" />
+
+        <Spinner
+            android:id="@+id/font_spinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <Switch
+            android:id="@+id/bold_switch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:text="@string/label_bold"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <include
+            android:id="@+id/text_size"
+            layout="@layout/slider_row" />
+
+        <!-- Key size -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_size" />
+
+        <include
+            android:id="@+id/key_height"
+            layout="@layout/slider_row" />
+
+        <include
+            android:id="@+id/key_gap"
+            layout="@layout/slider_row" />
+
+        <!-- Timing -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_timing" />
+
+        <include
+            android:id="@+id/key_delay"
+            layout="@layout/slider_row" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/help_key_delay"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <!-- Languages -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_languages" />
+
+        <Switch
+            android:id="@+id/amharic_switch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/label_amharic"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/help_amharic"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <!-- Features -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_features" />
+
+        <Switch
+            android:id="@+id/number_row_switch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/label_number_row"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+        <Switch
+            android:id="@+id/suggestions_switch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/label_suggestions"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+        <Switch
+            android:id="@+id/double_space_switch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/label_double_space"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+        <Switch
+            android:id="@+id/vibrate_switch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/label_vibrate"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+        <Switch
+            android:id="@+id/sound_switch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/label_sound"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <!-- GIFs and stickers -->
+        <TextView
+            style="@style/SettingsSection"
+            android:text="@string/section_gifs" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/help_giphy"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:labelFor="@+id/giphy_key"
+            android:text="@string/label_giphy_key" />
+
+        <EditText
+            android:id="@+id/giphy_key"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:importantForAutofill="no"
+            android:inputType="textNoSuggestions|textVisiblePassword"
+            android:maxLength="64"
+            android:minHeight="48dp" />
+
+        <TextView
+            android:id="@+id/giphy_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/giphy_save"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="@string/action_save_key" />
+
+            <Button
+                android:id="@+id/giphy_get"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/action_get_key" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/reset_button"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/action_reset" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="SettingsTitle" parent="SettingsTitleBase">
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+
+    <style name="SettingsSection" parent="SettingsSectionBase">
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+</resources>
