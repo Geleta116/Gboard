@@ -35,7 +35,8 @@ data class KeyboardUiState(
 
 /** User actions from the keyboard UI, handled by the input method service. */
 interface KeyboardHost {
-    fun onKeyPressed(action: KeyAction): Boolean
+    /** [pressedAt]: when the key was touched, in [android.os.SystemClock.uptimeMillis] time. */
+    fun onKeyPressed(action: KeyAction, pressedAt: Long): Boolean
     fun onDeleteRepeat()
     fun onTextChosen(text: String)
     fun onEmojiChosen(emoji: String)

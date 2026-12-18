@@ -9,6 +9,30 @@ class KeyPressGateTest {
     private val gate = KeyPressGate { now }
 
     @Test
+    fun `presses are timed by when they were touched, not when they are checked`() {
+        gate.minIntervalMs = 450
+        // Touches 600 ms apart; the second is checked only 300 ms after the first was
+        // (the first key was held longer). It must still be accepted.
+        assertTrue(gate.tryAccept(pressedAt = 1_000))
+        now = 1_900
+        assertTrue(gate.tryAccept(pressedAt = 1_600))
+        // A touch 400 ms after the last accepted touch is rejected, however late it is checked.
+        now = 3_000
+        assertFalse(gate.tryAccept(pressedAt = 2_000))
+    }
+
+    @Test
+    fun `overlapping touches checked out of order are measured by their touch times`() {
+        gate.minIntervalMs = 200
+        // Key B (touched at 1_150) is released and checked before key A (touched at 1_000).
+        assertTrue(gate.tryAccept(pressedAt = 1_150))
+        assertFalse(gate.tryAccept(pressedAt = 1_000))
+        // The next touch is measured from the latest accepted touch, B.
+        assertFalse(gate.tryAccept(pressedAt = 1_300))
+        assertTrue(gate.tryAccept(pressedAt = 1_350))
+    }
+
+    @Test
     fun `space and delete are exempt from the delay`() {
         assertFalse(KeyPressGate.appliesTo(KeyAction.Space))
         assertFalse(KeyPressGate.appliesTo(KeyAction.Delete))

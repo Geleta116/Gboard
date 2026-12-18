@@ -175,8 +175,8 @@ class CustomKeyboardService : InputMethodService(), KeyboardHost, PanelDeps {
 
     // region KeyboardHost
 
-    override fun onKeyPressed(action: KeyAction): Boolean {
-        if (KeyPressGate.appliesTo(action) && !gate.tryAccept()) return false
+    override fun onKeyPressed(action: KeyAction, pressedAt: Long): Boolean {
+        if (KeyPressGate.appliesTo(action) && !gate.tryAccept(pressedAt)) return false
         feedback(action)
         val activeSearch = search
         if (activeSearch != null && handleSearchKey(action, activeSearch)) return true

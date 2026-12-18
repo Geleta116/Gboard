@@ -1,6 +1,7 @@
 package com.customkeyboard.app.ui
 
 import android.content.Context
+import android.os.SystemClock
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -49,7 +50,7 @@ class EmojiPanel(context: Context, style: KeyboardStyle, host: KeyboardHost, dep
         )
         val space = style.textButton(context.getString(R.string.key_space), KeyKind.NORMAL).apply {
             contentDescription = context.getString(R.string.desc_space)
-            setOnClickListener { host.onKeyPressed(KeyAction.Space) }
+            setOnClickListener { host.onKeyPressed(KeyAction.Space, SystemClock.uptimeMillis()) }
         }
         addView(bottomBar(space), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, style.rowHeightPx))
     }

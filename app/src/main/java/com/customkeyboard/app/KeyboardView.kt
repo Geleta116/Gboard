@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.MotionEvent
@@ -27,8 +28,11 @@ import kotlin.math.abs
 class KeyboardView(context: Context, private val listener: Listener?) : LinearLayout(context) {
 
     interface Listener {
-        /** Returns true if the press was accepted (not blocked by the key delay). */
-        fun onKeyPressed(action: KeyAction): Boolean
+        /**
+         * [pressedAt] is when the finger touched the key ([SystemClock.uptimeMillis] time).
+         * Returns true if the press was accepted (not blocked by the key delay).
+         */
+        fun onKeyPressed(action: KeyAction, pressedAt: Long): Boolean
 
         /** Called repeatedly while delete is held; not subject to the key delay. */
         fun onDeleteRepeat()
@@ -150,11 +154,11 @@ class KeyboardView(context: Context, private val listener: Listener?) : LinearLa
     // so normal click handling (and accessibility clicks) still go through performClick.
     @SuppressLint("ClickableViewAccessibility")
     private fun bind(view: TextView, key: Key, listener: Listener, style: KeyboardStyle) {
-        view.setOnClickListener { listener.onKeyPressed(key.action) }
         when {
             key.action == KeyAction.Delete -> {
+                view.setOnClickListener { listener.onKeyPressed(key.action, SystemClock.uptimeMillis()) }
                 view.setOnLongClickListener {
-                    if (listener.onKeyPressed(key.action)) {
+                    if (listener.onKeyPressed(key.action, SystemClock.uptimeMillis())) {
                         repeatHandler.postDelayed(deleteRepeat, DELETE_REPEAT_INTERVAL_MS)
                     }
                     true
@@ -167,19 +171,45 @@ class KeyboardView(context: Context, private val listener: Listener?) : LinearLa
                 }
             }
             key.action == KeyAction.Space -> {
+                view.setOnClickListener { listener.onKeyPressed(key.action, SystemClock.uptimeMillis()) }
                 view.setOnLongClickListener {
                     listener.onSpaceLongPressed()
                     true
                 }
                 view.setOnTouchListener(CursorSwipe(style.dp(CURSOR_STEP_DP).toFloat(), listener))
             }
-            key.action is KeyAction.Text && AlternateChars.has(key.label) ||
-                key.action is KeyAction.Phonetic -> {
-                view.setOnLongClickListener {
-                    listener.onKeyLongPressed(key, it)
-                    true
-                }
+            else -> bindTimedClick(view, key, listener)
+        }
+        val hasAlternates = key.action is KeyAction.Text && AlternateChars.has(key.label) ||
+            key.action is KeyAction.Phonetic
+        if (hasAlternates) {
+            view.setOnLongClickListener {
+                listener.onKeyLongPressed(key, it)
+                true
             }
+        }
+    }
+
+    /**
+     * Reports a click with the time the finger touched the key. The click itself fires on
+     * release, after however long the key was held and any work the keyboard was busy with,
+     * so timing the delay from the click would vary from key to key at the same rhythm.
+     */
+    @SuppressLint("ClickableViewAccessibility")
+    private fun bindTimedClick(view: TextView, key: Key, listener: Listener) {
+        var touchedAt = NO_TOUCH
+        view.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> touchedAt = event.downTime
+                MotionEvent.ACTION_CANCEL -> touchedAt = NO_TOUCH
+            }
+            false
+        }
+        view.setOnClickListener {
+            // Clicks without a touch (e.g. from TalkBack) are timed now.
+            val pressedAt = if (touchedAt != NO_TOUCH) touchedAt else SystemClock.uptimeMillis()
+            touchedAt = NO_TOUCH
+            listener.onKeyPressed(key.action, pressedAt)
         }
     }
 
@@ -224,6 +254,7 @@ class KeyboardView(context: Context, private val listener: Listener?) : LinearLa
 
     private companion object {
         const val DELETE_REPEAT_INTERVAL_MS = 60L
+        const val NO_TOUCH = -1L
         const val CURSOR_STEP_DP = 14
         const val WORD_LABEL_SCALE = 0.62f
     }

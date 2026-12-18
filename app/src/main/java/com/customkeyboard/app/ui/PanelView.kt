@@ -1,6 +1,7 @@
 package com.customkeyboard.app.ui
 
 import android.content.Context
+import android.os.SystemClock
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -40,7 +41,7 @@ abstract class PanelView(
         addView(
             style.textButton("⌫", KeyKind.SPECIAL, style.settings.textSizeSp.toFloat()).apply {
                 contentDescription = context.getString(R.string.desc_delete)
-                setOnClickListener { host.onKeyPressed(KeyAction.Delete) }
+                setOnClickListener { host.onKeyPressed(KeyAction.Delete, SystemClock.uptimeMillis()) }
             },
             params(1.5f),
         )

@@ -28,8 +28,9 @@ Google's trademarked "Gboard", so give it a different name before publishing it 
 - **Voice typing** hands over to the phone's voice input (e.g. Google voice typing), if one is enabled.
 - **Look**: 8 themes, 8 fonts, bold, text size, key height (36–80 dp), key gap (0–12 dp).
 - **Delay before the next key press**: 0–1000 ms. A press that comes sooner than this after the
-  last accepted one is ignored. 0 turns it off. Space and delete (tapped or held) are never delayed
-  and do not start the delay.
+  last accepted one is ignored. 0 turns it off. Presses are timed from when the key is touched, so
+  how long a key is held does not change the result. Space and delete (tapped or held) are never
+  delayed and do not start the delay.
 - Vibration and sound on key press can be turned on and off.
 
 Settings apply live, both to the preview in the app and to the open keyboard.

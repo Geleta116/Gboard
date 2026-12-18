@@ -158,7 +158,7 @@ class KeyboardRootView(
 
     // KeyboardView.Listener
 
-    override fun onKeyPressed(action: KeyAction) = host.onKeyPressed(action)
+    override fun onKeyPressed(action: KeyAction, pressedAt: Long) = host.onKeyPressed(action, pressedAt)
 
     override fun onDeleteRepeat() = host.onDeleteRepeat()
 
