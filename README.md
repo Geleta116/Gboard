@@ -26,7 +26,8 @@ Google's trademarked "Gboard", so give it a different name before publishing it 
 - **Clipboard history** for this session (kept in memory only; clips marked sensitive are skipped).
 - **Edit panel**: arrow keys, select, select all, copy, cut, paste, undo.
 - **Voice typing** hands over to the phone's voice input (e.g. Google voice typing), if one is enabled.
-- **Look**: 8 themes, 8 fonts, bold, text size, key height (36–80 dp), key gap (0–12 dp).
+- **Look**: 13 themes, including 5 sci-fi themes with glowing neon labels and outlined keys (Neon blue,
+  Cyberpunk, Terminal green, Synthwave, Amber terminal), 8 fonts, bold, text size, key height (36–80 dp), key gap (0–12 dp).
 - **Delay before the next key press**: 0–1000 ms. A press that comes sooner than this after the
   last accepted one is ignored. 0 turns it off. Presses are timed from when the key is touched, so
   how long a key is held does not change the result. Space and delete (tapped or held) are never

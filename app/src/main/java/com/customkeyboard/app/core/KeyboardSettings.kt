@@ -11,7 +11,12 @@ enum class ThemeOption(val id: String, @StringRes val labelRes: Int) {
     OCEAN("ocean", R.string.theme_ocean),
     FOREST("forest", R.string.theme_forest),
     SUNSET("sunset", R.string.theme_sunset),
-    LAVENDER("lavender", R.string.theme_lavender);
+    LAVENDER("lavender", R.string.theme_lavender),
+    NEON_BLUE("neon_blue", R.string.theme_neon_blue),
+    CYBERPUNK("cyberpunk", R.string.theme_cyberpunk),
+    TERMINAL_GREEN("terminal_green", R.string.theme_terminal_green),
+    SYNTHWAVE("synthwave", R.string.theme_synthwave),
+    AMBER_TERMINAL("amber_terminal", R.string.theme_amber_terminal);
 
     companion object {
         fun fromId(id: String?): ThemeOption = entries.firstOrNull { it.id == id } ?: AUTO

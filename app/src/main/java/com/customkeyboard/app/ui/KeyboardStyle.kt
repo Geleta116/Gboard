@@ -43,9 +43,25 @@ class KeyboardStyle(val context: Context, val settings: KeyboardSettings, val pa
         setColor(color)
     }
 
+    /** Key fill for [kind], outlined in themes that have a [KeyboardPalette.keyBorder]. */
     fun keyBackground(kind: KeyKind): StateListDrawable {
         val (normal, pressed) = colors(kind)
-        return pressable(normal, pressed)
+        if (palette.keyBorder == 0 || kind == KeyKind.ACCENT) return pressable(normal, pressed)
+        // A pressed key's outline lights up in the glow colour.
+        return StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), outlined(pressed, palette.glow))
+            addState(intArrayOf(android.R.attr.state_selected), outlined(pressed, palette.glow))
+            addState(intArrayOf(), outlined(normal, palette.keyBorder))
+        }
+    }
+
+    private fun outlined(fill: Int, border: Int) = rounded(fill).apply { setStroke(dp(1), border) }
+
+    /** Gives a key label the theme's neon glow, if it has one. Accent keys are solid and unlit. */
+    fun applyGlow(view: TextView, kind: KeyKind) {
+        if (palette.glow != 0 && kind != KeyKind.ACCENT) {
+            view.setShadowLayer(dp(GLOW_RADIUS_DP).toFloat(), 0f, 0f, palette.glow)
+        }
     }
 
     fun pressable(normal: Int, pressed: Int, radiusDp: Int = KEY_CORNER_RADIUS_DP) = StateListDrawable().apply {
@@ -86,5 +102,6 @@ class KeyboardStyle(val context: Context, val settings: KeyboardSettings, val pa
         const val ICON_PADDING_DP = 10
         const val SMALL_TEXT_SCALE = 0.68f
         const val TRANSPARENT = 0x00000000
+        const val GLOW_RADIUS_DP = 6
     }
 }

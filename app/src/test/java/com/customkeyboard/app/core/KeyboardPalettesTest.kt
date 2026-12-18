@@ -41,6 +41,19 @@ class KeyboardPalettesTest {
     }
 
     @Test
+    fun `sci-fi themes have a glow and an outline, the others have neither`() {
+        val sciFi = setOf(
+            ThemeOption.NEON_BLUE, ThemeOption.CYBERPUNK, ThemeOption.TERMINAL_GREEN,
+            ThemeOption.SYNTHWAVE, ThemeOption.AMBER_TERMINAL,
+        )
+        for (theme in ThemeOption.entries) {
+            val p = KeyboardPalettes.forTheme(theme, systemIsDark = true)
+            assertEquals("$theme glow", theme in sciFi, p.glow != 0)
+            assertEquals("$theme border", theme in sciFi, p.keyBorder != 0)
+        }
+    }
+
+    @Test
     fun `auto follows the system setting`() {
         assertEquals(KeyboardPalettes.LIGHT, KeyboardPalettes.forTheme(ThemeOption.AUTO, systemIsDark = false))
         assertEquals(KeyboardPalettes.DARK, KeyboardPalettes.forTheme(ThemeOption.AUTO, systemIsDark = true))

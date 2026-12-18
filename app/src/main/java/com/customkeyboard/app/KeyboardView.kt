@@ -135,6 +135,7 @@ class KeyboardView(context: Context, private val listener: Listener?) : LinearLa
             setTextColor(style.colors(key.kind).third)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, textSize)
             background = style.keyBackground(key.kind)
+            style.applyGlow(this, key.kind)
             contentDescription = when {
                 key.action == KeyAction.Enter -> context.getString(R.string.desc_enter) + ", " + label
                 key.descriptionRes != null -> context.getString(key.descriptionRes)
